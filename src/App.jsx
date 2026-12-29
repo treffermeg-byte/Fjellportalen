@@ -13,45 +13,32 @@ import SteaksBonesCard from "./components/SteaksBonesCard";
 
 import useWeather from "./Hooks/useWeather";
 import useForecast from "./Hooks/useForecast";
+import useHeisStatus from "./Hooks/useHeisStatus";
 
 export default function App() {
-  const beitoWeather = useWeather(
-    61.249,
-    8.906
-  );
+  const beitoWeather = useWeather(61.249, 8.906);
+  const loenWeather = useWeather(61.873, 6.857);
 
-  const loenWeather = useWeather(
-    61.873,
-    6.857
-  );
+  const beitoForecast = useForecast(61.249, 8.906);
+  const loenForecast = useForecast(61.873, 6.857);
 
-  const beitoForecast = useForecast(
-    61.249,
-    8.906
-  );
-
-  const loenForecast = useForecast(
-    61.873,
-    6.857
-  );
+  const { status, lastUpdated } = useHeisStatus();
 
   return (
     <div className="min-h-screen bg-slate-300">
       <div className="max-w-7xl mx-auto p-6">
-
-        <h1 className="text-5xl font-bold mb-2">
-          🏔️ Fjellportalen
-        </h1>
+        <h1 className="text-5xl font-bold mb-2">🏔️ Fjellportalen</h1>
 
         <p className="text-slate-600 mb-6">
-Vær, fjelloverganger, heisstatus, fjellturer,
-langrenn, buss og kameraer samlet på ett sted.
+          Vær, fjelloverganger, heisstatus, fjellturer, langrenn, buss og
+          kameraer samlet på ett sted.
         </p>
 
         <div className="mb-4">
           <HytteklarCard
             beitoWeather={beitoWeather}
             loenWeather={loenWeather}
+            status={status}
           />
         </div>
 
@@ -72,25 +59,23 @@ langrenn, buss og kameraer samlet på ett sted.
         </div>
 
         <div className="mb-4">
-          <HeisStatusCard />
+          <HeisStatusCard status={status} lastUpdated={lastUpdated} />
         </div>
 
         <div className="mb-4">
           <BussCard />
         </div>
 
-<div className="mb-4">
-  <LangrennCard />
-</div>
+        <div className="mb-4">
+          <LangrennCard />
+        </div>
 
-<div className="mb-4">
-  <FjellturerCard />
-</div>
-        
+        <div className="mb-4">
+          <FjellturerCard />
+        </div>
 
         {/* Bødal + Beitostølen Info */}
         <div className="grid lg:grid-cols-2 gap-6 mb-6">
-
           {/* Vann Bødal */}
           <div
             className="relative rounded-3xl overflow-hidden shadow-xl"
@@ -108,8 +93,7 @@ langrenn, buss og kameraer samlet på ett sted.
               </h2>
 
               <p className="text-white/90 mb-6">
-                Video som viser hvordan vannet
-                stenges ved avreise fra hytta.
+                Video som viser hvordan vannet stenges ved avreise fra hytta.
               </p>
 
               <a
@@ -135,17 +119,13 @@ langrenn, buss og kameraer samlet på ett sted.
             <div className="absolute inset-0 bg-black/60"></div>
 
             <div className="relative p-8 text-white">
-              <h2 className="text-3xl font-bold mb-3">
-                🏔️ Beitostølen Info
-              </h2>
+              <h2 className="text-3xl font-bold mb-3">🏔️ Beitostølen Info</h2>
 
               <p className="text-white/90 mb-6">
-                Informasjon ved ankomst,
-                praktiske tips og avreise.
+                Informasjon ved ankomst, praktiske tips og avreise.
               </p>
 
               <div className="flex flex-wrap gap-3">
-
                 <a
                   href="/Annkomst Beitostølen.jpg"
                   target="_blank"
@@ -172,11 +152,9 @@ langrenn, buss og kameraer samlet på ett sted.
                 >
                   👋 Avreise
                 </a>
-
               </div>
             </div>
           </div>
-
         </div>
 
         <div className="mb-6">
@@ -195,16 +173,13 @@ langrenn, buss og kameraer samlet på ett sted.
           <ButikkerCard />
         </div>
 
-<div className="mb-6">
-  <SteaksBonesCard />
-</div>
+        <div className="mb-6">
+          <SteaksBonesCard />
+        </div>
 
-
-        
         <p className="text-slate-600 mb-6">
           Siden er laget av: Øyvind André Mathisen
         </p>
-
       </div>
     </div>
   );
