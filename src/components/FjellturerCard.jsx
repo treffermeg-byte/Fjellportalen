@@ -7,7 +7,7 @@ export default function FjellturerCard() {
     { navn: "🥾 Synshorn", bilde: "/Synshorn.jpg" },
     { navn: "🥾 Bitihorn", bilde: "/Bitihorn.jpg" },
     { navn: "🥾 Knutshøe", bilde: "/Knutshøe.jpg" },
-    { navn: "🚵🥾 Slettefjellet", bilde: "/Slettefjell.jpg" },
+    { navn: "🚵 Slettefjellet", bilde: "/Slettefjell.jpg" },
     { navn: "🥾 Besseggen", bilde: "/Besseggen.jpg" },
     { navn: "🚵 Øyangen rundt", bilde: "/Øyangen.jpg" },
   ];
@@ -23,30 +23,33 @@ export default function FjellturerCard() {
         }}
       >
         <div className="bg-black/50 p-5">
-          <h2 className="mb-4 text-xl font-bold">
+          <h2 className="mb-3 text-xl font-bold">
             🥾 Fjellturer ved Beitostølen
           </h2>
 
-          <div className="space-y-2">
+          <div className="grid grid-cols-2 gap-2.5">
             {turer.map((tur) => (
               <button
                 key={tur.navn}
                 type="button"
                 onClick={() => setValgtTur(tur)}
-                className="block w-full text-left rounded-lg bg-white/10 px-3 py-2 transition hover:bg-white/20 cursor-pointer"
+                className="group w-full flex items-center justify-between gap-2 rounded-lg bg-white/10 px-3 py-2 text-left text-sm sm:text-base font-medium transition hover:bg-white/20 cursor-pointer"
               >
-                {tur.navn}
+                <span>{tur.navn}</span>
+                <span className="text-white/70 group-hover:translate-x-0.5 transition-transform">
+                  →
+                </span>
               </button>
             ))}
           </div>
 
-          <p className="mt-3 text-sm text-slate-200">
+          <p className="mt-3 text-xs sm:text-sm text-slate-200">
             Klikk på en tur for å åpne turinformasjon.
           </p>
         </div>
       </div>
 
-      {/* Modal / Popup */}
+      {/* Modal / Lightbox */}
       {valgtTur && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
